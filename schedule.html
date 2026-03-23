@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Sweat Sorority — Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app-styles.css">
+</head>
+<body class="app-body">
+
+    <!-- ── TOP BAR ── -->
+    <header class="app-top-bar">
+        <span class="top-bar-brand">Sweat Sorority</span>
+        <button class="top-bar-avatar" onclick="window.location.href='index.html'">
+            <span>J</span>
+        </button>
+    </header>
+
+    <!-- ── SCROLLABLE CONTENT ── -->
+    <main class="app-main">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <p class="page-eyebrow">March 2026</p>
+            <h2 class="page-title">Class Schedule</h2>
+            <p class="page-sub"><em>Show up. Sweat. Repeat.</em></p>
+        </div>
+
+        <!-- DATE STRIP -->
+        <div class="date-strip-wrap">
+            <div class="date-strip" id="date-strip">
+                <button class="date-pill active" onclick="selectDay(this, 'mon')">
+                    <span class="date-pill-day">Mon</span>
+                    <span class="date-pill-num">23</span>
+                </button>
+                <button class="date-pill" onclick="selectDay(this, 'tue')">
+                    <span class="date-pill-day">Tue</span>
+                    <span class="date-pill-num">24</span>
+                </button>
+                <button class="date-pill" onclick="selectDay(this, 'wed')">
+                    <span class="date-pill-day">Wed</span>
+                    <span class="date-pill-num">25</span>
+                </button>
+                <button class="date-pill" onclick="selectDay(this, 'thu')">
+                    <span class="date-pill-day">Thu</span>
+                    <span class="date-pill-num">26</span>
+                </button>
+                <button class="date-pill" onclick="selectDay(this, 'fri')">
+                    <span class="date-pill-day">Fri</span>
+                    <span class="date-pill-num">27</span>
+                </button>
+                <button class="date-pill" onclick="selectDay(this, 'sat')">
+                    <span class="date-pill-day">Sat</span>
+                    <span class="date-pill-num">28</span>
+                </button>
+                <button class="date-pill" onclick="selectDay(this, 'sun')">
+                    <span class="date-pill-day">Sun</span>
+                    <span class="date-pill-num">29</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- DAILY FOCUS BANNER -->
+        <div class="focus-banner" id="focus-banner">
+            <div class="focus-top">
+                <span class="focus-label">✦ Today's Focus</span>
+                <p class="focus-name" id="focus-name">Glutes</p>
+            </div>
+            <p class="focus-desc" id="focus-desc">Full body class with extra focus on glutes.</p>
+            <p class="focus-quote" id="focus-quote">Nothing turns heads like a woman who put in the work.</p>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="filter-strip">
+            <button class="filter-btn active" onclick="filterClasses(this, 'all')">All</button>
+            <button class="filter-btn" onclick="filterClasses(this, 'beginner')">Beginner</button>
+            <button class="filter-btn" onclick="filterClasses(this, 'intermediate')">Intermediate</button>
+            <button class="filter-btn" onclick="filterClasses(this, 'advanced')">Advanced</button>
+        </div>
+
+        <!-- CLASS LIST -->
+        <div class="class-list" id="class-list">
+
+            <!-- 6:00 AM -->
+            <div class="class-card" data-level="advanced">
+                <div class="class-card-time">
+                    <span class="time-main">6:00</span>
+                    <span class="time-ampm">AM</span>
+                </div>
+                <div class="class-card-body">
+                    <div class="class-card-top">
+                        <div>
+                            <p class="class-card-name">Burn & Build</p>
+                            <p class="class-card-meta">60 min &nbsp;·&nbsp; Studio A</p>
+                        </div>
+                        <span class="level-tag advanced-tag">Advanced</span>
+                    </div>
+                    <div class="class-card-bottom">
+                        <span class="spots-left">🔥 5 spots left</span>
+                        <button class="btn-book" onclick="bookClass(this)">Book</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7:30 AM -->
+            <div class="class-card" data-level="intermediate">
+                <div class="class-card-time">
+                    <span class="time-main">7:30</span>
+                    <span class="time-ampm">AM</span>
+                </div>
+                <div class="class-card-body">
+                    <div class="class-card-top">
+                        <div>
+                            <p class="class-card-name">Hot Core Flow</p>
+                            <p class="class-card-meta">60 min &nbsp;·&nbsp; Studio A</p>
+                        </div>
+                        <span class="level-tag intermediate-tag">Intermediate</span>
+                    </div>
+                    <div class="class-card-bottom">
+                        <span class="spots-left">8 spots left</span>
+                        <button class="btn-book" onclick="bookClass(this)">Book</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9:00 AM -->
+            <div class="class-card" data-level="beginner">
+                <div class="class-card-time">
+                    <span class="time-main">9:00</span>
+                    <span class="time-ampm">AM</span>
+                </div>
+                <div class="class-card-body">
+                    <div class="class-card-top">
+                        <div>
+                            <p class="class-card-name">Foundation Flow</p>
+                            <p class="class-card-meta">45 min &nbsp;·&nbsp; Studio A</p>
+                        </div>
+                        <span class="level-tag beginner-tag">Beginner</span>
+                    </div>
+                    <div class="class-card-bottom">
+                        <span class="spots-left">12 spots left</span>
+                        <button class="btn-book" onclick="bookClass(this)">Book</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPEN MAT -->
+            <div class="open-mat-card">
+                <div class="open-mat-top">
+                    <div>
+                        <p class="open-mat-name">Open Mat</p>
+                        <p class="open-mat-desc">Exclusive to unlimited members. Reserve your spot and stretch your way. No class, no instructor. Just you, the mat, and your own pace.</p>
+                    </div>
+                    <span class="open-mat-tag">∞ Unlimited Members Only</span>
+                </div>
+
+                <p class="open-mat-slots-label">Select your hour(s) — 10:00 AM to 2:00 PM</p>
+                <div class="open-mat-slots" id="open-mat-slots">
+                    <button class="slot-btn" onclick="toggleSlot(this)">10:00 AM</button>
+                    <button class="slot-btn" onclick="toggleSlot(this)">11:00 AM</button>
+                    <button class="slot-btn slot-taken" disabled>12:00 PM</button>
+                    <button class="slot-btn" onclick="toggleSlot(this)">1:00 PM</button>
+                </div>
+
+                <div class="open-mat-footer">
+                    <span class="spots-left" id="open-mat-selected">Tap a slot to select</span>
+                    <button class="btn-book" id="open-mat-reserve" onclick="reserveMat()" disabled style="opacity:0.4;">Reserve</button>
+                </div>
+            </div>
+
+            <!-- 4:30 PM -->
+            <div class="class-card" data-level="intermediate">
+                <div class="class-card-time">
+                    <span class="time-main">4:30</span>
+                    <span class="time-ampm">PM</span>
+                </div>
+                <div class="class-card-body">
+                    <div class="class-card-top">
+                        <div>
+                            <p class="class-card-name">Hot Core Flow</p>
+                            <p class="class-card-meta">60 min &nbsp;·&nbsp; Studio A</p>
+                        </div>
+                        <span class="level-tag intermediate-tag">Intermediate</span>
+                    </div>
+                    <div class="class-card-bottom">
+                        <span class="spots-left">10 spots left</span>
+                        <button class="btn-book" onclick="bookClass(this)">Book</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6:00 PM -->
+            <div class="class-card" data-level="advanced">
+                <div class="class-card-time">
+                    <span class="time-main">6:00</span>
+                    <span class="time-ampm">PM</span>
+                </div>
+                <div class="class-card-body">
+                    <div class="class-card-top">
+                        <div>
+                            <p class="class-card-name">Elite Full Burn</p>
+                            <p class="class-card-meta">60 min &nbsp;·&nbsp; Studio A</p>
+                        </div>
+                        <span class="level-tag elite-tag">Elite ✦</span>
+                    </div>
+                    <div class="class-card-bottom">
+                        <span class="spots-left spots-full">Waitlist only</span>
+                        <button class="btn-book btn-waitlist" onclick="joinWaitlist(this)">Waitlist</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom padding -->
+        <div style="height: 5rem;"></div>
+
+    </main>
+
+    <!-- ── BOTTOM NAV ── -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+                <path d="M9 21V12h6v9"/>
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="schedule.html" class="bottom-nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            <span>Schedule</span>
+        </a>
+        <a href="membership.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="1" y="6" width="22" height="13" rx="2"/>
+                <path d="M1 10h22"/>
+            </svg>
+            <span>Membership</span>
+        </a>
+        <a href="profile.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- BOOKED CONFIRMATION TOAST -->
+    <div class="toast" id="toast">
+        ✦ Class booked! See you on the mat.
+    </div>
+
+    <script>
+        // Daily focus per day
+        const focusData = {
+            mon: { name: 'Glutes',              desc: 'Full body class with extra focus on glutes.',           quote: 'Nothing turns heads like a woman who put in the work.' },
+            tue: { name: 'Core & Abs',          desc: 'Full body class with extra focus on core and abs.',     quote: 'Just like we like it. Flat, tight, and strong.' },
+            wed: { name: 'Arms & Upper Body',   desc: 'Full body class with extra focus on arms and upper body.', quote: 'Sculpted arms on a woman are everything.' },
+            thu: { name: 'Back',                desc: 'Full body class with extra focus on your back.',        quote: 'Nothing is more attractive on a woman than a strong, sculpted back.' },
+            fri: { name: 'Legs & Glutes',       desc: 'Full body class with extra focus on legs and glutes.',  quote: 'The best thing you can wear on a Friday night is confidence.' },
+            sat: { name: 'Full Body Burn',      desc: 'Every muscle, all at once.',                            quote: 'This is what separates the girls who want it from the girls who have it.' },
+            sun: { name: 'Posture',             desc: 'Full body class with extra focus on posture.',          quote: 'The most elegant thing a woman can wear is the way she carries herself.' },
+        };
+
+        // Day selector
+        function selectDay(btn, day) {
+            document.querySelectorAll('.date-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const focus = focusData[day];
+            if (focus) {
+                const banner = document.getElementById('focus-banner');
+                banner.classList.add('focus-switching');
+                setTimeout(() => {
+                    document.getElementById('focus-name').textContent = focus.name;
+                    document.getElementById('focus-desc').textContent = focus.desc;
+                    document.getElementById('focus-quote').textContent = focus.quote;
+                    banner.classList.remove('focus-switching');
+                }, 180);
+            }
+        }
+
+        // Level filter
+        function filterClasses(btn, level) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.class-card').forEach(card => {
+                if (level === 'all' || card.dataset.level === level) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Book a class
+        function bookClass(btn) {
+            btn.textContent = 'Booked ✓';
+            btn.classList.add('btn-booked');
+            btn.disabled = true;
+            showToast();
+        }
+
+        // Join waitlist
+        function joinWaitlist(btn) {
+            btn.textContent = 'Added ✓';
+            btn.classList.add('btn-booked');
+            btn.disabled = true;
+            showToast('✦ Added to waitlist!');
+        }
+
+        // Open mat slot selection
+        function toggleSlot(btn) {
+            btn.classList.toggle('slot-selected');
+            const selected = document.querySelectorAll('.slot-btn.slot-selected');
+            const label = document.getElementById('open-mat-selected');
+            const reserveBtn = document.getElementById('open-mat-reserve');
+            if (selected.length === 0) {
+                label.textContent = 'Tap a slot to select';
+                reserveBtn.disabled = true;
+                reserveBtn.style.opacity = '0.4';
+            } else {
+                const hours = selected.length === 1 ? '1 hour selected' : selected.length + ' hours selected';
+                label.textContent = hours;
+                reserveBtn.disabled = false;
+                reserveBtn.style.opacity = '1';
+            }
+        }
+
+        function reserveMat() {
+            const selected = document.querySelectorAll('.slot-btn.slot-selected');
+            selected.forEach(btn => {
+                btn.classList.remove('slot-selected');
+                btn.classList.add('slot-taken');
+                btn.disabled = true;
+                btn.onclick = null;
+            });
+            document.getElementById('open-mat-selected').textContent = 'See you on the mat ✦';
+            const reserveBtn = document.getElementById('open-mat-reserve');
+            reserveBtn.textContent = 'Booked ✓';
+            reserveBtn.classList.add('btn-booked');
+            reserveBtn.disabled = true;
+            reserveBtn.style.opacity = '1';
+            showToast('✦ Open mat reserved!');
+        }
+
+        // Toast notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (msg) toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+
+</body>
+</html>

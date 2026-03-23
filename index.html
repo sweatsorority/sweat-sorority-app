@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Sweat Sorority — Member Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app-styles.css">
+</head>
+<body class="login-body">
+
+    <div class="login-screen">
+
+        <!-- ── TOP BRAND SECTION ── -->
+        <div class="login-brand">
+            <div class="brand-glow"></div>
+            <div class="brand-texture"></div>
+
+            <!-- Decorative corners -->
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <div class="brand-inner">
+                <p class="brand-eyebrow">Hot Mat Pilates &nbsp;·&nbsp; The Woodlands, TX</p>
+
+                <h1 class="brand-name">Sweat Sorority</h1>
+
+                <div class="brand-greek-wrap">
+                    <span class="brand-greek-line"></span>
+                    <p class="brand-greek">ΔΣΘ</p>
+                    <span class="brand-greek-line"></span>
+                </div>
+
+                <p class="brand-tagline">Women Only.</p>
+            </div>
+        </div>
+
+        <!-- ── BOTTOM FORM SECTION ── -->
+        <div class="login-form-section">
+            <div class="form-panel-texture"></div>
+
+            <div class="login-card">
+
+                <!-- Sliding tab toggle -->
+                <div class="auth-toggle">
+                    <div class="toggle-indicator" id="toggle-indicator"></div>
+                    <button class="toggle-btn active" id="btn-login" onclick="showLogin()">Log In</button>
+                    <button class="toggle-btn" id="btn-signup" onclick="showSignup()">Sign Up</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form class="auth-form" id="login-form">
+                    <p class="form-welcome">Welcome back, gorgeous.</p>
+
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-wrap">
+                            <input type="email" id="login-email" placeholder="jane@email.com" required>
+                            <span class="input-line"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">
+                            Password
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </label>
+                        <div class="input-wrap">
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                            <span class="input-line"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary-full">
+                        <span>Log In</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <p class="auth-switch">
+                        Not a member yet?
+                        <a href="#" onclick="showSignup(); return false;">Sign up here</a>
+                    </p>
+                </form>
+
+                <!-- SIGN UP FORM -->
+                <form class="auth-form hidden" id="signup-form">
+                    <p class="form-welcome">Join the sorority.</p>
+
+                    <div class="form-row-two">
+                        <div class="form-group">
+                            <label for="signup-first">First Name</label>
+                            <div class="input-wrap">
+                                <input type="text" id="signup-first" placeholder="Jane" required>
+                                <span class="input-line"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-last">Last Name</label>
+                            <div class="input-wrap">
+                                <input type="text" id="signup-last" placeholder="Smith" required>
+                                <span class="input-line"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <div class="input-wrap">
+                            <input type="email" id="signup-email" placeholder="jane@email.com" required>
+                            <span class="input-line"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-phone">Phone <span class="optional">(optional)</span></label>
+                        <div class="input-wrap">
+                            <input type="tel" id="signup-phone" placeholder="(832) 555-0000">
+                            <span class="input-line"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-password">Create Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="signup-password" placeholder="••••••••" required>
+                            <span class="input-line"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary-full">
+                        <span>Create My Account</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <p class="auth-switch">
+                        Already a member?
+                        <a href="#" onclick="showLogin(); return false;">Log in here</a>
+                    </p>
+                </form>
+
+            </div>
+
+            <p class="login-footer">
+                &copy; 2026 Sweat Sorority &nbsp;·&nbsp; The Woodlands, Texas
+            </p>
+        </div>
+
+    </div>
+
+
+    <script type="module">
+        import { supabase } from './supabase.js'
+
+        // ── TAB SWITCHING ──
+        window.showLogin = function() {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const btnLogin = document.getElementById('btn-login');
+            const btnSignup = document.getElementById('btn-signup');
+            const indicator = document.getElementById('toggle-indicator');
+
+            signupForm.classList.add('hiding');
+            setTimeout(() => {
+                signupForm.classList.add('hidden');
+                signupForm.classList.remove('hiding');
+                loginForm.classList.remove('hidden');
+                loginForm.classList.add('showing');
+                setTimeout(() => loginForm.classList.remove('showing'), 400);
+            }, 200);
+
+            btnLogin.classList.add('active');
+            btnSignup.classList.remove('active');
+            indicator.classList.remove('right');
+        }
+
+        window.showSignup = function() {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const btnLogin = document.getElementById('btn-login');
+            const btnSignup = document.getElementById('btn-signup');
+            const indicator = document.getElementById('toggle-indicator');
+
+            loginForm.classList.add('hiding');
+            setTimeout(() => {
+                loginForm.classList.add('hidden');
+                loginForm.classList.remove('hiding');
+                signupForm.classList.remove('hidden');
+                signupForm.classList.add('showing');
+                setTimeout(() => signupForm.classList.remove('showing'), 400);
+            }, 200);
+
+            btnSignup.classList.add('active');
+            btnLogin.classList.remove('active');
+            indicator.classList.add('right');
+        }
+
+        // ── LOGIN ──
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"] span');
+            btn.textContent = 'Logging in...';
+
+            const email    = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                showError('login-form', 'Incorrect email or password. Try again.');
+                btn.textContent = 'Log In';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // ── SIGN UP ──
+        document.getElementById('signup-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"] span');
+            btn.textContent = 'Creating account...';
+
+            const firstName = document.getElementById('signup-first').value;
+            const lastName  = document.getElementById('signup-last').value;
+            const email     = document.getElementById('signup-email').value;
+            const password  = document.getElementById('signup-password').value;
+
+            const { error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: { first_name: firstName, last_name: lastName }
+                }
+            });
+
+            if (error) {
+                showError('signup-form', error.message);
+                btn.textContent = 'Create My Account';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // ── ERROR MESSAGE ──
+        function showError(formId, message) {
+            const form = document.getElementById(formId);
+            let err = form.querySelector('.form-error');
+            if (!err) {
+                err = document.createElement('p');
+                err.className = 'form-error';
+                form.querySelector('button[type="submit"]').before(err);
+            }
+            err.textContent = message;
+        }
+    </script>
+
+</body>
+</html>

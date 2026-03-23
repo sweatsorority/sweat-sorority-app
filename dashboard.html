@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Sweat Sorority — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app-styles.css">
+</head>
+<body class="app-body">
+
+    <!-- ── TOP HEADER ── -->
+    <header class="app-top-bar">
+        <span class="top-bar-brand">Sweat Sorority</span>
+        <button class="top-bar-avatar" onclick="window.location.href='index.html'">
+            <span>J</span>
+        </button>
+    </header>
+
+    <!-- ── SCROLLABLE CONTENT ── -->
+    <main class="app-main">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <div class="welcome-text">
+                <p class="welcome-greeting">Good morning,</p>
+                <h2 class="welcome-name">Jane ✦</h2>
+                <p class="welcome-sub">Ready to sweat?</p>
+            </div>
+            <div class="membership-badge">
+                <span class="badge-rank">Active</span>
+                <span class="badge-label">Hot Core Flow</span>
+            </div>
+        </section>
+
+        <!-- STATS STRIP -->
+        <section class="stats-strip">
+            <div class="stat-item">
+                <span class="stat-number">24</span>
+                <span class="stat-label">Total Classes</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number">4</span>
+                <span class="stat-label">This Month</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span class="stat-number">🔥 3</span>
+                <span class="stat-label">Week Streak</span>
+            </div>
+        </section>
+
+        <!-- BOOK A CLASS CTA -->
+        <div class="cta-wrap">
+            <button class="btn-book-cta" onclick="window.location.href='schedule.html'">
+                <span>Book a Class</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- UPCOMING CLASSES -->
+        <section class="dashboard-card">
+            <div class="card-header">
+                <h3 class="card-title">Upcoming Classes</h3>
+                <a href="schedule.html" class="card-link">See all</a>
+            </div>
+
+            <div class="class-item">
+                <div class="class-date-block">
+                    <span class="class-day">MON</span>
+                    <span class="class-num">24</span>
+                </div>
+                <div class="class-info">
+                    <p class="class-name">Hot Core Flow</p>
+                    <p class="class-meta">9:00 AM &nbsp;·&nbsp; 55 min &nbsp;·&nbsp; Studio A</p>
+                </div>
+                <button class="class-cancel-btn">Cancel</button>
+            </div>
+
+            <div class="class-divider"></div>
+
+            <div class="class-item">
+                <div class="class-date-block">
+                    <span class="class-day">WED</span>
+                    <span class="class-num">26</span>
+                </div>
+                <div class="class-info">
+                    <p class="class-name">Burn & Build</p>
+                    <p class="class-meta">6:30 AM &nbsp;·&nbsp; 55 min &nbsp;·&nbsp; Studio A</p>
+                </div>
+                <button class="class-cancel-btn">Cancel</button>
+            </div>
+
+            <div class="class-divider"></div>
+
+            <div class="class-item">
+                <div class="class-date-block">
+                    <span class="class-day">SAT</span>
+                    <span class="class-num">29</span>
+                </div>
+                <div class="class-info">
+                    <p class="class-name">Sculpt & Lengthen</p>
+                    <p class="class-meta">10:00 AM &nbsp;·&nbsp; 45 min &nbsp;·&nbsp; Studio A</p>
+                </div>
+                <button class="class-cancel-btn">Cancel</button>
+            </div>
+
+            <div class="no-classes hidden" id="no-classes">
+                <p>No upcoming classes. <a href="schedule.html">Book one now →</a></p>
+            </div>
+        </section>
+
+        <!-- MEMBERSHIP CARD -->
+        <section class="dashboard-card membership-card">
+            <div class="card-header">
+                <h3 class="card-title">My Membership</h3>
+                <a href="membership.html" class="card-link">Manage</a>
+            </div>
+
+            <div class="membership-plan-row">
+                <div class="plan-icon">∞</div>
+                <div class="plan-info">
+                    <p class="plan-name">Unlimited Monthly</p>
+                    <p class="plan-price">$149 / month</p>
+                </div>
+                <span class="plan-status active-status">Active</span>
+            </div>
+
+            <div class="membership-details">
+                <div class="mem-detail-row">
+                    <span class="mem-detail-label">Next billing date</span>
+                    <span class="mem-detail-value">April 1, 2026</span>
+                </div>
+                <div class="mem-detail-row">
+                    <span class="mem-detail-label">Classes this month</span>
+                    <span class="mem-detail-value">4 of ∞</span>
+                </div>
+                <div class="mem-detail-row">
+                    <span class="mem-detail-label">Member since</span>
+                    <span class="mem-detail-value">January 2026</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section class="dashboard-card">
+            <div class="card-header">
+                <h3 class="card-title">Studio News</h3>
+            </div>
+            <div class="announcement-item">
+                <span class="announcement-dot"></span>
+                <div>
+                    <p class="announcement-text">New class added — <strong>Full Burn Elite</strong> drops April 1st. Founders only.</p>
+                    <p class="announcement-date">March 20, 2026</p>
+                </div>
+            </div>
+            <div class="announcement-item">
+                <span class="announcement-dot"></span>
+                <div>
+                    <p class="announcement-text">Spring class schedule is now live. New morning slots available.</p>
+                    <p class="announcement-date">March 15, 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom padding so content clears the nav bar -->
+        <div style="height: 5rem;"></div>
+
+    </main>
+
+    <!-- ── BOTTOM NAV ── -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+                <path d="M9 21V12h6v9"/>
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="schedule.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            <span>Schedule</span>
+        </a>
+        <a href="membership.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="1" y="6" width="22" height="13" rx="2"/>
+                <path d="M1 10h22"/>
+            </svg>
+            <span>Membership</span>
+        </a>
+        <a href="profile.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script type="module">
+        import { supabase } from './supabase.js'
+
+        // Redirect to login if not signed in
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) window.location.href = 'index.html';
+
+        // Log out when avatar is tapped
+        document.querySelector('.top-bar-avatar').addEventListener('click', async () => {
+            await supabase.auth.signOut();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

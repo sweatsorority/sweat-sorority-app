@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Sweat Sorority — Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app-styles.css">
+</head>
+<body class="app-body">
+
+    <!-- ── TOP BAR ── -->
+    <header class="app-top-bar">
+        <span class="top-bar-brand">Sweat Sorority</span>
+        <button class="top-bar-avatar">
+            <span>J</span>
+        </button>
+    </header>
+
+    <!-- ── SCROLLABLE CONTENT ── -->
+    <main class="app-main">
+
+        <!-- PROFILE HEADER -->
+        <div class="profile-header">
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar">J</div>
+                <button class="profile-avatar-edit">✦ Edit</button>
+            </div>
+            <h2 class="profile-name">Jane Smith</h2>
+            <p class="profile-membership">∞ Unlimited Member</p>
+            <p class="profile-since">Member since January 2026</p>
+        </div>
+
+        <!-- PERSONAL INFO -->
+        <div class="profile-section-label">Personal Info</div>
+        <div class="profile-card">
+
+            <div class="profile-field" id="field-first">
+                <div class="profile-field-info">
+                    <span class="profile-field-label">First Name</span>
+                    <span class="profile-field-value" id="val-first">Jane</span>
+                    <input class="profile-field-input hidden" id="input-first" type="text" value="Jane">
+                </div>
+                <button class="profile-edit-btn" onclick="toggleEdit('first')">Edit</button>
+            </div>
+            <div class="profile-divider"></div>
+
+            <div class="profile-field" id="field-last">
+                <div class="profile-field-info">
+                    <span class="profile-field-label">Last Name</span>
+                    <span class="profile-field-value" id="val-last">Smith</span>
+                    <input class="profile-field-input hidden" id="input-last" type="text" value="Smith">
+                </div>
+                <button class="profile-edit-btn" onclick="toggleEdit('last')">Edit</button>
+            </div>
+            <div class="profile-divider"></div>
+
+            <div class="profile-field" id="field-email">
+                <div class="profile-field-info">
+                    <span class="profile-field-label">Email</span>
+                    <span class="profile-field-value" id="val-email">jane@email.com</span>
+                    <input class="profile-field-input hidden" id="input-email" type="email" value="jane@email.com">
+                </div>
+                <button class="profile-edit-btn" onclick="toggleEdit('email')">Edit</button>
+            </div>
+            <div class="profile-divider"></div>
+
+            <div class="profile-field" id="field-phone">
+                <div class="profile-field-info">
+                    <span class="profile-field-label">Phone</span>
+                    <span class="profile-field-value" id="val-phone">(832) 555-0000</span>
+                    <input class="profile-field-input hidden" id="input-phone" type="tel" value="(832) 555-0000">
+                </div>
+                <button class="profile-edit-btn" onclick="toggleEdit('phone')">Edit</button>
+            </div>
+
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="profile-section-label">Notifications</div>
+        <div class="profile-card">
+
+            <div class="profile-toggle-row">
+                <div class="profile-toggle-info">
+                    <p class="profile-toggle-label">Class Reminders</p>
+                    <p class="profile-toggle-sub">Get notified 1 hour before your class</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked onchange="toggleNotif(this)">
+                    <span class="toggle-track"></span>
+                </label>
+            </div>
+            <div class="profile-divider"></div>
+
+            <div class="profile-toggle-row">
+                <div class="profile-toggle-info">
+                    <p class="profile-toggle-label">Studio Announcements</p>
+                    <p class="profile-toggle-sub">New classes, events, and updates</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked onchange="toggleNotif(this)">
+                    <span class="toggle-track"></span>
+                </label>
+            </div>
+            <div class="profile-divider"></div>
+
+            <div class="profile-toggle-row">
+                <div class="profile-toggle-info">
+                    <p class="profile-toggle-label">Billing Alerts</p>
+                    <p class="profile-toggle-sub">Reminders before you are charged</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked onchange="toggleNotif(this)">
+                    <span class="toggle-track"></span>
+                </label>
+            </div>
+
+        </div>
+
+        <!-- ACCOUNT -->
+        <div class="profile-section-label">Account</div>
+        <div class="profile-card">
+
+            <button class="profile-action-row" onclick="showPasswordModal()">
+                <div class="profile-action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                </div>
+                <span class="profile-action-label">Change Password</span>
+                <svg class="profile-action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <div class="profile-divider"></div>
+
+            <button class="profile-action-row" onclick="window.location.href='membership.html'">
+                <div class="profile-action-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+                        <rect x="1" y="6" width="22" height="13" rx="2"/>
+                        <path d="M1 10h22"/>
+                    </svg>
+                </div>
+                <span class="profile-action-label">Manage Membership</span>
+                <svg class="profile-action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+        </div>
+
+        <!-- LOG OUT -->
+        <div style="padding: 0 1.2rem; margin-top: 0.5rem;">
+            <button class="btn-logout" onclick="window.location.href='index.html'">
+                Log Out
+            </button>
+        </div>
+
+        <!-- Bottom padding -->
+        <div style="height: 5rem;"></div>
+
+    </main>
+
+    <!-- ── BOTTOM NAV ── -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+                <path d="M9 21V12h6v9"/>
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="schedule.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            <span>Schedule</span>
+        </a>
+        <a href="membership.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="1" y="6" width="22" height="13" rx="2"/>
+                <path d="M1 10h22"/>
+            </svg>
+            <span>Membership</span>
+        </a>
+        <a href="profile.html" class="bottom-nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- CHANGE PASSWORD MODAL -->
+    <div class="modal-overlay hidden" id="password-modal">
+        <div class="modal-card">
+            <p class="modal-title">Change Password</p>
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label for="current-pass">Current Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="current-pass" placeholder="••••••••">
+                    <span class="input-line"></span>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label for="new-pass">New Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="new-pass" placeholder="••••••••">
+                    <span class="input-line"></span>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom:1.4rem;">
+                <label for="confirm-pass">Confirm New Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="confirm-pass" placeholder="••••••••">
+                    <span class="input-line"></span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn-cancel" onclick="closePasswordModal()">Cancel</button>
+                <button class="modal-btn-confirm" onclick="closePasswordModal()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inline edit fields
+        function toggleEdit(field) {
+            const val = document.getElementById('val-' + field);
+            const input = document.getElementById('input-' + field);
+            const btn = document.querySelector('#field-' + field + ' .profile-edit-btn');
+
+            if (input.classList.contains('hidden')) {
+                input.classList.remove('hidden');
+                val.classList.add('hidden');
+                btn.textContent = 'Save';
+                input.focus();
+            } else {
+                val.textContent = input.value;
+                val.classList.remove('hidden');
+                input.classList.add('hidden');
+                btn.textContent = 'Edit';
+            }
+        }
+
+        // Password modal
+        function showPasswordModal() {
+            document.getElementById('password-modal').classList.remove('hidden');
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
