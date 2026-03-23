@@ -254,5 +254,36 @@
         }
     </script>
 
+    <script type="module">
+        import { supabase } from './supabase.js'
+
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) { window.location.href = 'index.html'; }
+
+        if (session) {
+            const meta      = session.user.user_metadata;
+            const firstName = meta.first_name || '';
+            const lastName  = meta.last_name  || '';
+            const fullName  = (firstName + ' ' + lastName).trim() || session.user.email;
+            const initial   = firstName.charAt(0).toUpperCase() || session.user.email.charAt(0).toUpperCase();
+            const email     = session.user.email;
+
+            document.querySelector('.profile-name').textContent         = fullName;
+            document.querySelector('.profile-avatar').textContent       = initial;
+            document.querySelector('.top-bar-avatar span').textContent  = initial;
+            document.getElementById('val-first').textContent            = firstName;
+            document.getElementById('val-last').textContent             = lastName;
+            document.getElementById('val-email').textContent            = email;
+            document.getElementById('input-first').value               = firstName;
+            document.getElementById('input-last').value                = lastName;
+            document.getElementById('input-email').value               = email;
+        }
+
+        // Log out
+        document.querySelector('.btn-logout').addEventListener('click', async () => {
+            await supabase.auth.signOut();
+            window.location.href = 'index.html';
+        });
+    </script>
 </body>
 </html>

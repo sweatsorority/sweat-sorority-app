@@ -208,7 +208,18 @@
 
         // Redirect to login if not signed in
         const { data: { session } } = await supabase.auth.getSession();
-        if (!session) window.location.href = 'index.html';
+        if (!session) { window.location.href = 'index.html'; }
+
+        // Show real user name
+        if (session) {
+            const meta = session.user.user_metadata;
+            const firstName = meta.first_name || session.user.email.split('@')[0];
+            const lastName  = meta.last_name || '';
+            const initial   = firstName.charAt(0).toUpperCase();
+
+            document.querySelector('.welcome-name').textContent = firstName + ' ✦';
+            document.querySelector('.top-bar-avatar span').textContent = initial;
+        }
 
         // Log out when avatar is tapped
         document.querySelector('.top-bar-avatar').addEventListener('click', async () => {
